@@ -1,0 +1,149 @@
+# ============================================================
+# Environment & secrets
+# ============================================================
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# ============================================================
+# Python / Django (backend)
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+develop-eggs/
+dist/
+downloads/
+wheels/
+sdist/
+var/
+*.whl
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.python-version.bak
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+db.sqlite3-shm
+db.sqlite3-wal
+/backend/media/
+/backend/staticfiles/
+/staticfiles/
+/media/
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-shm
+*.sqlite3-wal
+
+# Python tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+*.lcov
+.cache/
+.tox/
+.nox/
+.hypothesis/
+.dmypy.json
+.pytype/
+.pyre/
+*.prof
+*.py,cover
+
+# ============================================================
+# Node / frontend
+# ============================================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.tsbuildinfo
+
+# Vite / frontend build output
+/frontend/dist/
+/frontend/dist-ssr/
+dist/
+dist-ssr/
+
+# Frontend local env / tooling
+*.local
+.vite/
+.eslintcache
+.oxlintcache
+.stylelintcache
+.parcel-cache/
+.turbo/
+.next/
+.nuxt/
+.cache/
+
+# ============================================================
+# Logs & runtime data
+# ============================================================
+logs/
+*.pid
+*.seed
+*.pid.lock
+
+# ============================================================
+# Editors & IDEs
+# ============================================================
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.recommended.json
+.idea/
+*.iml
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.sublime-project
+*.sublime-workspace
+
+# ============================================================
+# OS generated files
+# ============================================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ============================================================
+# Misc
+# ============================================================
+*.bak
+*.orig
+*.rej
+*.tmp
+*.temp
+*.patch

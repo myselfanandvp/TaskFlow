@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+html {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f7f8fa;
+}
+
+body {
+  min-width: 0;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: clip;
+}
+
+button,
+select,
+input,
+textarea {
+  font: inherit;
+}
+
+select option {
+  background-color: #ffffff;
+  color: #1e293b;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5;
+  }
+
+  .field-label {
+    @apply block text-xs font-medium text-slate-700;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-800 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100;
+    height: 2.5rem;
+  }
+
+  textarea.field {
+    height: auto;
+    min-height: 5.5rem;
+    padding-top: 0.625rem;
+    padding-bottom: 0.625rem;
+    line-height: 1.45;
+  }
+
+  select.field {
+    padding-right: 2rem;
+  }
+
+  select.field[multiple] {
+    height: auto;
+    padding: 0.5rem;
+  }
+}
+
+@keyframes callSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ringRipple {
+  0% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.95);
+  }
+}
+
+@keyframes phoneShake {
+  0%, 70%, 100% {
+    transform: rotate(0deg);
+  }
+  74%, 82%, 90% {
+    transform: rotate(-13deg);
+  }
+  78%, 86%, 94% {
+    transform: rotate(13deg);
+  }
+}
+
+@keyframes callGlow {
+  0%, 100% {
+    box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.14), 0 0 0 0 var(--call-glow-color, rgba(16, 185, 129, 0.35));
+  }
+  50% {
+    box-shadow: 0 14px 32px -10px rgba(15, 23, 42, 0.18), 0 0 0 6px transparent;
+  }
+}
+
+.call-panel-enter {
+  animation: callSlideIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.call-panel-ringing {
+  animation:
+    callSlideIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both,
+    callGlow 1.8s ease-out infinite;
+}
+
+.call-ring-ripple {
+  animation: ringRipple 1.6s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+}
+
+.call-ring-ripple-delayed {
+  animation: ringRipple 1.6s cubic-bezier(0, 0.2, 0.8, 1) 0.55s infinite;
+}
+
+.call-phone-shake {
+  animation: phoneShake 1.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes toastFade {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  10%, 82% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.toast-fade {
+  animation: toastFade 3s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .call-panel-enter,
+  .call-panel-ringing,
+  .call-ring-ripple,
+  .call-ring-ripple-delayed,
+  .call-phone-shake,
+  .toast-fade {
+    animation: none;
+  }
+}

@@ -1,0 +1,36 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "myselfanandvp", email = "mailanandvp@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "channels>=4.2,<5",
+    "channels-redis>=4.3,<5",
+    "daphne>=4.2,<5",
+    "django>=6.1.4",
+    "django-cors-headers>=4.9.0",
+    "django-rest-framework>=0.1.0",
+    "djangorestframework-simplejwt>=5.5.1",
+    "phonenumbers>=9.0.46",
+    "psycopg[binary]>=3.3.10",
+    "twilio>=9.14.1",
+]
+
+[project.scripts]
+backend = "backend:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "django-filter>=26.2",
+    "drf-spectacular>=0.30.0",
+    "pytest>=9.2.0",
+    "pytest-django>=4.14.0",
+]
